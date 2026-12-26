@@ -5,7 +5,7 @@
 ## Tech Stack
 * **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
 * **Backend:** Vercel Serverless Function (`api/analyze.ts` → `POST /api/analyze`)
-* **AI:** Google Gemini API (`gemini-2.5-flash` with structured JSON output)
+* **AI:** Google Gemini API (`gemini-3.5-flash` with structured JSON output)
 * **Testing:** Vitest (`npm test`)
 
 ## 3-Screen Flow

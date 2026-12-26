@@ -11,6 +11,18 @@
 ## 1. Executive Summary
 **myPPP** is a minimalist, high-polish, 3-screen web application that acts as the senior business partner a solo freelance web designer doesn't have in the room. It converts raw client discovery notes into a clean, scope-proof, print-ready landing page proposal through a **human-in-the-loop** workflow.
 
+* **Product:** **myPPP** *(Project Pilot Proposer)*
+* **Who it is for:** Solo / early-career freelance web designers who run client calls, design, and project-manage all alone.
+* **Their problem, in one line:** Turning messy discovery call notes into a clear, scope-proof proposal takes hours of manual guesswork and often misses hidden scope risks.
+* **3 supporting points:**
+  1. **How often:** Every new client inquiry or discovery call (multiple times per month).
+  2. **What it costs them:** Hours of unpaid quoting time plus costly mid-project scope creep when ambiguities aren't caught early.
+  3. **What they do today:** Re-read scattered call notes, manually list deliverables in a doc/spreadsheet, guess hours, and hope nothing was missed.
+* **The one thing it must do:** Turn raw client call notes into a reviewed, print-ready landing page proposal in 3 steps.
+* **1 core feature:** Guided Human-in-the-Loop Scope Review (Requirements, Ambiguities, and Value-Adds with live deterministic pricing).
+* **2 small features:** One-click zero-API sample briefs (`Maison Dorée`, `PulseLoop`) and instant `Save as PDF` / `Copy Summary` export.
+* **Where AI does the work:** Extracts structured deliverables, hidden ambiguities/risks, safe default assumptions, and optional value-add upgrades with estimated hours from raw, unstructured client notes in a single `POST /api/analyze` call.
+
 ---
 
 ## 2. Locked Design System
@@ -86,7 +98,7 @@
 
 ### Phase 2 — Screen 1 & Backend Endpoint (Hrs 4–12)
 * Implement Screen 1 matching `screen1_mockup.html`.
-* Build Vercel Serverless function `api/analyze.ts` (`POST /api/analyze`) enforcing `myPPP_PRD.md` Section 6 JSON output.
+* Build Vercel Serverless function `api/analyze.ts` (`POST /api/analyze`, `gemini-3.5-flash` with fallback) enforcing `docs/myppp_final_prd_v2_1_locked.md` Section 6 JSON output.
 * Wire zero-API bypass for unedited `Maison Dorée` and `PulseLoop` samples.
 
 ### Phase 3 — Screen 2 Interactive Scope Review (Hrs 12–24)

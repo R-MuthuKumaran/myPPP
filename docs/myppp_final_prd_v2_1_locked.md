@@ -87,7 +87,7 @@
 
 ## 4. Technical Architecture & Secrets
 
-* **Stack:** React + TypeScript + Tailwind CSS (Vite) · Vercel Serverless (`POST /api/analyze`) · Google Gemini API.
+* **Stack:** React + TypeScript + Tailwind CSS (Vite) · Vercel Serverless (`POST /api/analyze`) · Google Gemini API (`gemini-3.5-flash` with fallback).
 * **Secrets:** `GEMINI_API_KEY` stays strictly server-side inside Vercel Serverless (`api/analyze.ts`). Never prefix with `VITE_` or expose to the browser.
 * **Deterministic Pricing:** AI returns `estimated_hours` only. TypeScript calculates every line item, `core_total`, and `addons_total` (`hours × hourly_rate`).
 * **State Persistence:** All state (brief, rate, currency, requirements, ambiguities, value-adds, `Prepared By`/`Prepared For`) persists in `localStorage`.
