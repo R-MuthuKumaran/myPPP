@@ -151,7 +151,7 @@ export function Screen1Brief({
 
           {/* Live Rate Preview */}
           <div className="flex items-center justify-between text-xs text-[#9BA8B5] bg-[#1D252D]/60 border border-[#344250] rounded-lg px-3.5 py-2.5">
-            <span>Applied across upto Proposal:</span>
+            <span>Applied up to final proposal:</span>
             <span className="font-semibold text-white">
               {formatRateBadge(hourlyRate, currency)}
             </span>

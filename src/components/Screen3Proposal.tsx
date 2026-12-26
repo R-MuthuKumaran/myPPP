@@ -77,7 +77,7 @@ export function Screen3Proposal({
   };
 
   return (
-    <div className="min-h-screen bg-[#1D252D] text-slate-900 antialiased pb-28">
+    <div className="min-h-screen bg-[#1D252D] text-slate-900 antialiased pb-28 print:pb-0 print:bg-white print:min-h-0">
       <Header variant="nav" backLabel="← Edit Analysis Review" onBack={onBack} />
 
       <main className="px-4 sm:px-6 pt-8 pb-6">
@@ -127,7 +127,7 @@ export function Screen3Proposal({
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Core Investment
                 </div>
-                <div className="mt-1 text-xl font-extrabold text-slate-900">
+                <div className="mt-1 text-xl font-extrabold text-slate-900 whitespace-nowrap print:text-lg">
                   {formatAmountWithCode(coreTotal, state.currency)}
                 </div>
               </div>
@@ -135,7 +135,7 @@ export function Screen3Proposal({
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Total Hours
                 </div>
-                <div className="mt-1 text-xl font-extrabold text-slate-900">
+                <div className="mt-1 text-xl font-extrabold text-slate-900 whitespace-nowrap print:text-lg">
                   {coreHours} hr
                 </div>
               </div>
@@ -143,7 +143,7 @@ export function Screen3Proposal({
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Optional Add-Ons
                 </div>
-                <div className="mt-1 text-xl font-extrabold text-emerald-700">
+                <div className="mt-1 text-xl font-extrabold text-emerald-700 whitespace-nowrap print:text-lg">
                   +{formatAmountWithCode(addonTotal, state.currency)}
                 </div>
               </div>
