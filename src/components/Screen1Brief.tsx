@@ -107,6 +107,17 @@ export function Screen1Brief({
               placeholder="Paste the client's email, discovery call notes, or project brief here..."
               className="w-full rounded-xl bg-[#1D252D] border border-[#344250] p-4 text-base sm:text-sm leading-relaxed text-white placeholder-[#64748B] transition resize-y"
             />
+            {briefText.length > 0 && (
+              <div className="mt-1.5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => onBriefChange('')}
+                  className="text-xs font-medium text-[#9BA8B5] hover:text-white underline underline-offset-2 transition"
+                >
+                  Clear brief
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Hourly Rate & Currency */}

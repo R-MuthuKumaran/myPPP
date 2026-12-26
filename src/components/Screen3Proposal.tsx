@@ -10,6 +10,7 @@ import { Header } from './Header';
 interface Screen3ProposalProps {
   state: AppState;
   onBack: () => void;
+  onReset: () => void;
   onPreparedByChange: (value: string) => void;
   onPreparedForChange: (value: string) => void;
   onToast: (message: string) => void;
@@ -18,6 +19,7 @@ interface Screen3ProposalProps {
 export function Screen3Proposal({
   state,
   onBack,
+  onReset,
   onPreparedByChange,
   onPreparedForChange,
   onToast,
@@ -326,21 +328,30 @@ export function Screen3Proposal({
 
       {/* Sticky Dark Footer Actions */}
       <footer className="no-print fixed bottom-0 inset-x-0 bg-[#25303B]/95 backdrop-blur border-t border-[#344250] z-30">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-end gap-3">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={handleCopySummary}
-            className="px-5 py-2.5 rounded-xl bg-[#1D252D] border border-[#344250] hover:border-white text-white text-sm font-semibold transition"
+            onClick={onReset}
+            className="px-4 py-2.5 rounded-xl bg-transparent border border-[#344250] hover:border-[#9BA8B5] text-[#CBD5E1] hover:text-white text-sm font-medium transition"
           >
-            Copy Summary
+            New Proposal
           </button>
-          <button
-            type="button"
-            onClick={handleSavePdf}
-            className="px-5 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#FF5E22] text-white text-sm font-semibold transition shadow-lg shadow-[#FF4500]/20"
-          >
-            Save as PDF
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="px-5 py-2.5 rounded-xl bg-[#1D252D] border border-[#344250] hover:border-white text-white text-sm font-semibold transition"
+            >
+              Copy Summary
+            </button>
+            <button
+              type="button"
+              onClick={handleSavePdf}
+              className="px-5 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#FF5E22] text-white text-sm font-semibold transition shadow-lg shadow-[#FF4500]/20"
+            >
+              Save as PDF
+            </button>
+          </div>
         </div>
       </footer>
     </div>

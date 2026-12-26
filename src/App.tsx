@@ -148,6 +148,15 @@ export default function App() {
     }
   };
 
+  const handleResetAll = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setState(DEFAULT_STATE);
+  };
+
   return (
     <>
       {state.screen === 'brief' && (
@@ -194,6 +203,7 @@ export default function App() {
         <Screen3Proposal
           state={state}
           onBack={() => setState((prev) => ({ ...prev, screen: 'review' }))}
+          onReset={handleResetAll}
           onPreparedByChange={(preparedBy) =>
             setState((prev) => ({ ...prev, preparedBy }))
           }
