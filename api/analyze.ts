@@ -131,7 +131,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const normalizedType = typeof project_type === 'string' ? project_type : 'landing_page';
 
   try {
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = [
+      'gemini-2.5-flash',
+      'gemini-2.0-flash',
+      'gemini-flash-latest',
+      'gemini-1.5-flash',
+    ];
     let geminiRes: Response | null = null;
     let errText = '';
 
